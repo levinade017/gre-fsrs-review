@@ -1,0 +1,22 @@
+{
+  "name": "gre-daily-review",
+  "description": "GRE每日抗遗忘复习抽查 - 每天20:30自动启动",
+  "schedule": {
+    "kind": "cron",
+    "expr": "30 20 * * *",
+    "tz": "Asia/Shanghai"
+  },
+  "payload": {
+    "kind": "agentTurn",
+    "message": "执行GRE每日抗遗忘复习抽查任务：\n1. 从学而思网站获取今日复习数据（单词+错题）\n2. 按FSRS算法筛选需要复习的内容\n3. 在群里发送复习提醒和抽查题目\n4. 等待用户回答，记录结果\n5. 更新FSRS复习间隔",
+    "model": "minimax-cn/MiniMax-M2.5",
+    "thinking": "high"
+  },
+  "delivery": {
+    "mode": "announce",
+    "channel": "yach"
+  },
+  "sessionTarget": "isolated",
+  "enabled": true,
+  "timeoutSeconds": 600
+}
