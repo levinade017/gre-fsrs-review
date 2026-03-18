@@ -22,18 +22,54 @@
 
 ## ✨ 一句话介绍
 
-**自动从学而思国际GRE网站获取你的单词和错题，按FSRS记忆曲线每天定时抽查，答对拉长间隔、答错加强复习，用苏格拉底引导帮你一步步想起来！**
+**这是学而思国际GRE官网出品的智能复习Skill！自动从你的GRE账户获取单词和错题，按独属动态记忆曲线每天定时抽查，答对拉长间隔、答错加强复习！**
 
 ---
 
 ## 🎯 你能获得什么？
 
-| 你的痛点 | 这个工具帮你解决 |
+| 你的痛点 | 这个Skill帮你解决 |
 |----------|------------------|
 | 单词背了就忘 | 按记忆曲线在遗忘前复习 |
 | 错题反复错 | 重点复习你错最多的题 |
-| 不知道该复习什么 | 自动筛选该复习的内容 |
+| 不知道该复习什么 | 自动从你的账户筛选该复习的内容 |
 | 复习时间不固定 | 每天定时提醒，自动抽查 |
+
+---
+
+## 📱 支持所有通讯软件
+
+你可以在任意软件上使用：
+
+- 📱 **微信** - 关注OpenClaw助手
+- 💬 **QQ** - 添加OpenClaw机器人
+- 📨 **飞书** - 与OpenClaw对话
+- 🗣️ **Telegram** - @OpenClawBot
+- 🎮 **Discord** - 加入OpenClaw服务器
+
+**安装方式**：在任意通讯软件上联系你的OpenClaw，发送安装命令即可！
+
+---
+
+## 🚀 快速开始
+
+### 安装（一句话）
+
+```
+/skill install https://github.com/levinade017/gre-fsrs-review
+```
+
+或者直接告诉你的OpenClaw：「我要安装GRE复习Skill」
+
+### 使用方法
+
+| 命令 | 说明 |
+|------|------|
+| 抽查 | 启动随机抽查 |
+| 小考 | 启动限时小考 |
+| 复习 | 开始复习今日任务 |
+| 抗遗忘 | 启动抗遗忘训练 |
+| 设置时间 | 修改每日抽查时间/科目 |
 
 ---
 
@@ -43,11 +79,10 @@
 
 | 功能 | 说明 |
 |------|------|
-| **自动数据同步** | 从gre.kmf.com获取你的错题，dict.kmf.com获取你的单词 |
+| **自动数据同步** | 从学而思国际GRE官网(gre.kmf.com)获取你的错题，从(dict.kmf.com)获取你的单词 |
 | **FSRS动态复习** | 答对→间隔拉长(1→3→7→14→30天)，答错→重置复习 |
 | **苏格拉底引导** | 4级提示：首字母→词根→例句→释义，循序渐进引导回忆 |
 | **定时抽查** | 每天自动定时抽查，你可以自定义时间 |
-| **完整错题记录** | 题目+选项+答案+解析+考点，全面记录 |
 | **自定义科目** | 可以选择复习：全部/填空/阅读/数量 |
 
 ### 📚 支持题型
@@ -72,60 +107,50 @@
 ### 🎬 工作流程
 
 ```
-1. 你安装 Skill
+1. 你安装 Skill（在任意通讯软件上）
    ↓
 2. 自动触发初始化 → 问你想几点抽查、想复习哪些科目
    ↓
-3. 你回复时间+科目 → 自动创建Cron定时任务
+3. 你回复时间+科目 → 自动创建定时任务
    ↓
-4. 每天定时触发 → 获取你的今日复习数据
+4. 每天定时触发 → 自动从你的GRE账户获取数据
    ↓
 5. 按FSRS算法筛选 → 优先考你错得多+间隔久的
    ↓
-6. 苏格拉底式提问 → 4级提示引导你
+6. 苏格拉底式提问 → 4级提示引导你回忆
    ↓
-7. 记录你的作答结果 → 更新FSRS复习间隔
+7. 记录你的作答结果 → 自动更新复习间隔
 ```
 
 ---
 
-## 🚀 快速开始
-
-### 安装
-
-```bash
-# 一句话安装（OpenClaw用户）
-/skill install https://github.com/levinade017/gre-fsrs-review
-```
-
-### 使用方法
-
-| 命令 | 说明 |
-|------|------|
-| 抽查 | 启动随机抽查 |
-| 小考 | 启动限时小考 |
-| 复习 | 开始复习今日任务 |
-| 抗遗忘 | 启动抗遗忘训练 |
-| 设置时间 | 修改每日抽查时间/科目 |
-
-### 首次使用
-
-安装后会自动发送欢迎消息：
+## 📝 示例对话
 
 ```
-🦞 欢迎使用 GRE FSRS 智能复习助手！
+🦞: 抽查时间到！我来获取你的复习数据...
 
-我會每天定時抽查你的單詞和錯題，幫你科學抗遺忘～
+[自动从gre.kmf.com获取你的错题...]
+[自动从dict.kmf.com获取你的单词...]
 
-📚 请选择：
-1. 每天几点抽查？（如：20:30）
-2. 想复习哪些科目？
-   - 1) 全部
-   - 2) 填空和等价 (TC)
-   - 3) 阅读理解 (RC)
-   - 4) 数量推理 (QR)
+✅ 获取完成！开始抽查！
 
-例如：「20:30 全部」
+第1题: Blake's reputation for weakness is _____: 
+almost all who have worked with him say he is a 
+disciplined, intellectually formidable, and very 
+tough politician.
+
+A. specious  B. pervasive  C. irreversible
+D. trivial   E. ambivalent
+
+> 你: 提示
+
+💡 冒号后面的句子是解题关键...
+后文说"he is a tough politician"...
+
+> 你: A
+
+✅ 正确！答案: specious (虚假的)
+下次复习: 3天后 (2026-03-21)
 ```
 
 ---
@@ -158,48 +183,17 @@ gre-fsrs-review/
 
 ---
 
-## 🔧 依赖
+## 🔗 相关链接
 
-- Node.js 18+
-- OpenClaw Framework
-
----
-
-## 📝 示例对话
-
-```
-🦞: 抽查时间到！
-
-第1题: Blake's reputation for weakness is _____: 
-almost all who have worked with him say he is a 
-disciplined, intellectually formidable, and very 
-tough politician.
-
-A. specious  B. pervasive  C. irreversible
-D. trivial   E. ambivalent
-
-> 你: 提示
-
-💡 冒号后面的句子是解题关键...
-后文说"he is a tough politician"...
-
-> 你: A
-
-✅ 正确！答案: specious (虚假的)
-下次复习: 3天后 (2026-03-21)
-```
+- 📚 **学而思国际GRE官网**: https://gre.kmf.com
+- 📖 **背单词**: https://dict.kmf.com
+- 💾 **GitHub仓库**: https://github.com/levinade017/gre-fsrs-review
 
 ---
 
 ## 📜 License
 
 MIT License - 可以自由使用和修改
-
----
-
-## 🤝 贡献
-
-欢迎提交Issue和PR！
 
 ---
 
